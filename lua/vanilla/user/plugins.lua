@@ -52,6 +52,7 @@ return packer.startup(function(use)
   use "shaunsingh/moonlight.nvim"
   use "folke/tokyonight.nvim"
   use "rebelot/kanagawa.nvim"
+  use "Shatur/neovim-ayu"
 
   -- cmp plugins
   use "hrsh7th/nvim-cmp" -- main completion plugin

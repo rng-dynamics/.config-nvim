@@ -10,10 +10,12 @@ mason_tool_installer.setup({
 ensure_installed = {
     { "clangd", version = "19.1.2" },
     { "clang-format", version = "19.1.4" },
-    "python-lsp-server",
+    -- "python-lsp-server",
     "lua-language-server",
     "cpplint",
-    "luacheck",
+    -- "luacheck",
+    "basedpyright",
+    "ruff",
 }
 
 })

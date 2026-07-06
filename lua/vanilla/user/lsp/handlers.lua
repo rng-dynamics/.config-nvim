@@ -31,6 +31,19 @@ M.setup = function()
       header = "",
       prefix = "",
     },
+
+    -- Ad basedpyright: Adjust settings such that neovim does not get
+    -- overloaded with hughe JSON files from basedpyright.
+    --
+    -- Show diagnostics as virtual text, but do not overload the UI
+    virtual_text = {
+        prefix = '●',
+    },
+    -- Use delay for underlines so it does not trigger on every single keystroke.
+    underline = true,
+    -- Prevent lag while typing.
+    update_in_insert = false,
+    severity_sort = true,
   }
 
   vim.diagnostic.config(config)

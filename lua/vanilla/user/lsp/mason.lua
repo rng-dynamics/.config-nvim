@@ -34,3 +34,15 @@ local rust_analyzer_specific_opts = require("vanilla.user.lsp.settings.rust-anal
 local rust_analyzer_opts = vim.tbl_deep_extend("force", rust_analyzer_specific_opts, common_opts)
 -- vim.pretty_print(rust_analyzer_opts)
 lspconfig.rust_analyzer.setup(rust_analyzer_opts)
+
+local basedpyright_specific_opts = {
+  settings = {
+    basedpyright = {
+      -- Change to "standard", "basic" or "off" if "strict" is too overwhelming
+      typeCheckingMode = "standard",
+      diagnosticMode = "openFilesOnly",
+    },
+  },
+}
+local basedpyright_opts = vim.tbl_deep_extend("force", basedpyright_specific_opts, common_opts)
+lspconfig.basedpyright.setup(basedpyright_opts)
