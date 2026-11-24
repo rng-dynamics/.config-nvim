@@ -72,6 +72,26 @@ return packer.startup(function(use)
   use "WhoIsSethDaniel/mason-tool-installer"
   -- use "tamago324/nlsp-settings.nvim"
 
+  -- Python
+  use {
+    "linux-cultist/venv-selector.nvim",
+    -- branch = "main",
+    requires = {
+      "neovim/nvim-lspconfig",
+      "nvim-telescope/telescope.nvim",
+      "nvim-lua/plenary.nvim",
+    },
+    config = function ()
+      require("venv-selector").setup({
+        settings = {
+          options = {
+            notify_user_on_venv_activation = true,
+          },
+        },
+      })
+    end,
+  }
+
   -- Telescope
   use { "nvim-telescope/telescope.nvim", requires = {{ "nvim-lua/plenary.nvim" }}}
   -- use "nvim-telescope/telescope-media-files.nvim"
