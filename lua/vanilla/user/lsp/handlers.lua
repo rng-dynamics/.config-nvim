@@ -51,10 +51,10 @@ M.setup = function()
 end
 
 -- highlight variable references
-local function lsp_highlight_document(client)
+local function lsp_highlight_document(client, bufnr)
   -- Set autocommands conditional on server_capabilities
   if client.server_capabilities.documentHighlightProvider then
-    vim.api.nvim_create_augroup("lsp_document_highlight", {clear = true})
+    vim.api.nvim_create_augroup("lsp_document_highlight", {clear = false})
     vim.api.nvim_clear_autocmds {buffer = bufnr, group = "lsp_document_highlight"}
     vim.api.nvim_create_autocmd("CursorHold", {
       callback = vim.lsp.buf.document_highlight,
@@ -101,7 +101,7 @@ M.on_attach = function(client, bufnr)
   --     client.server_capabilities.document_formatting = false
   --   end
   lsp_keymaps(bufnr)
-  lsp_highlight_document(client)
+  lsp_highlight_document(client, bufnr)
 end
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
