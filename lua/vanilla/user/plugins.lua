@@ -116,6 +116,9 @@ return packer.startup(function(use)
     -- tag = "nightly"
   }
 
+  -- Formatting (requires neovim 0.10+)
+  use "stevearc/conform.nvim"
+
   -- use "lukas-reineke/lsp-format.nvim"
 
   -- Automatically set up configuration after cloning packer.nvim
